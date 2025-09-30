@@ -1,26 +1,27 @@
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 struct User{
     string username;
     string password;
-    string role;
+    vector<string> permissions;
     User *next;
 
 
-    User(const string& u, const string& p, const string& r = "viewer"){
+    User(const string& u, const string& p, const vector<string>& perm = {"view"}){
         username = u;
         password = p;
-        role = r;
+        permissions = perm;
         next = nullptr;
     }
 };
 
-bool insertUser(User*& head, const string& username, const string& password, const string& role = "viewer"){
+bool insertUser(User*& head, const string& username, const string& password, const vector<string>& perm = {"view"}){
     // 1. Handle the empty list case.
     if (head == nullptr) {
-        head = new User(username, password, role);
+        head = new User(username, password, perm);
         return true;
     }
 
@@ -42,7 +43,7 @@ bool insertUser(User*& head, const string& username, const string& password, con
     }
 
     // 4. No duplicates found; create and insert the new node at the end.
-    current->next = new User(username, password, role);
+    current->next = new User(username, password, perm);
     
     // 5. Indicate successful insertion.
     return true;
@@ -70,25 +71,38 @@ bool authorize(User *head, const string& username, const string& action){
     if(userNode == nullptr){
         return false;
     }
-    
-    string role = userNode-> role;
 
-    if(role == "admin"){
-        return true;
+    if(userNode->permissions.empty()){
+        return false;
     }
 
-    if(role == "editor"){
-        if(action == "view" || action == "edit" || action == "create"){
-            return true;
-        }
-    }
-
-    if(role == "viewer"){
-        if(action == "view"){
+    for(const string& perm : userNode->permissions){
+        if(perm == action){
             return true;
         }
     }
 
     return false;
+
+}
+
+int main() {
+  
+    // Write code here to test your implementation
+    User *head = nullptr;
+
+    insertUser(head,"Bill","Pass123",{"view"});
+    insertUser(head,"Jill","Pass1234",{});
+    insertUser(head,"Alice","Pass1235",{"view", "edit"});
+    insertUser(head,"James","Pass1232",{"create", "edit", "view"});
+    
+    cout<< "Authorization Tests";
+
+    cout<<"Alice is trying to 'edit': "<< (authorize(head, "Alice", "edit") ? "Allowed" : "Denied") <<endl;
+    cout<<"Bill is trying to 'create': "<< (authorize(head, "Bill", "create") ? "Allowed" : "Denied") <<endl;
+    cout<<"Jill is trying to 'edit': "<< (authorize(head, "Jill", "edit") ? "Allowed" : "Denied") <<endl;
+    cout<<"James is trying to 'create': "<< (authorize(head, "James", "create") ? "Allowed" : "Denied") <<endl;
+
+    return 0;
 
 }
