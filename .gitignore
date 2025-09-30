@@ -1,0 +1,10 @@
+lab
+*.o
+*.out
+*.exe
+
+# IDE / OS
+.vscode/
+*.swp
+.DS_Store
+EOF
