@@ -9,7 +9,7 @@ struct User{
     vector<string> permissions;
     User *next;
 
-
+//constructor now initalizes permissions and defualts "view" if none provided
     User(const string& u, const string& p, const vector<string>& perm = {"view"}){
         username = u;
         password = p;
@@ -66,19 +66,20 @@ User* findUser(User* head, const string& username) {
     return nullptr;
 }
 
+//checks if a user is authorized to perform a specific action
 bool authorize(User *head, const string& username, const string& action){
     User *userNode = findUser(head, username);
     if(userNode == nullptr){
-        return false;
+        return false; //user does not exist
     }
 
     if(userNode->permissions.empty()){
-        return false;
+        return false; //No permissions assigned, all actions denied
     }
 
     for(const string& perm : userNode->permissions){
         if(perm == action){
-            return true;
+            return true; //action is allowed
         }
     }
 
@@ -86,6 +87,7 @@ bool authorize(User *head, const string& username, const string& action){
 
 }
 
+//testing authorization
 int main() {
   
     // Write code here to test your implementation
