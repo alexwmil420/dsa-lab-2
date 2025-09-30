@@ -95,3 +95,27 @@ bool authorize(User *head, const string& username, const string& action){
     return false;
 
 }
+
+int main() {
+    User *head = nullptr;
+
+    // Insert users with different roles
+    insertUser(head, "Bill", "Pass123", "viewer");
+    insertUser(head, "Jill", "Pass1234", "viewer");
+    insertUser(head, "Alice", "Pass1235", "editor");
+    insertUser(head, "James", "Pass1232", "admin");
+    
+    cout << "Role-Based Authorization Tests" << endl;
+
+    // Test cases
+    cout << "Alice is trying to 'edit': " 
+         << (authorize(head, "Alice", "edit") ? "Allowed" : "Denied") << endl;
+    cout << "Bill is trying to 'create': " 
+         << (authorize(head, "Bill", "create") ? "Allowed" : "Denied") << endl;
+    cout << "Jill is trying to 'edit': " 
+         << (authorize(head, "Jill", "edit") ? "Allowed" : "Denied") << endl;
+    cout << "James is trying to 'create': " 
+         << (authorize(head, "James", "create") ? "Allowed" : "Denied") << endl;
+
+    return 0;
+}
