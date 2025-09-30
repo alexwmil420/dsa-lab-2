@@ -8,7 +8,8 @@ struct User{
     string role;
     User *next;
 
-
+    //constructor initalizes username, password and role
+    //Defaut user set to  "viewer" if not specified 
     User(const string& u, const string& p, const string& r = "viewer"){
         username = u;
         password = p;
@@ -17,6 +18,7 @@ struct User{
     }
 };
 
+//role added to insertUser
 bool insertUser(User*& head, const string& username, const string& password, const string& role = "viewer"){
     // 1. Handle the empty list case.
     if (head == nullptr) {
@@ -65,6 +67,7 @@ User* findUser(User* head, const string& username) {
     return nullptr;
 }
 
+//checks to see if the user is authorized to perform specific tasks
 bool authorize(User *head, const string& username, const string& action){
     User *userNode = findUser(head, username);
     if(userNode == nullptr){
@@ -72,20 +75,20 @@ bool authorize(User *head, const string& username, const string& action){
     }
     
     string role = userNode-> role;
-
+      
     if(role == "admin"){
-        return true;
+        return true; //admin allowed to perorm any action
     }
 
     if(role == "editor"){
         if(action == "view" || action == "edit" || action == "create"){
-            return true;
+            return true; //editor allowed to view, edit, and create
         }
     }
 
     if(role == "viewer"){
         if(action == "view"){
-            return true;
+            return true; //viewers only allowed to view
         }
     }
 
